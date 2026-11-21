@@ -9,8 +9,9 @@ import numpy as np
 X = np.array([[1.0, 1.2, 3],     # first column of 1s gives the intercept
               [1.0, 1.5, 3],
               [1.0, 2.0, 4],
-              [1.0, 2.6, 5]])
-y = np.array([18.0, 22.0, 30.0, 39.0])
+              [1.0, 2.6, 5],
+              [1.0, 3.0, 7]])  #added fifth house
+y = np.array([18.0, 22.0, 30.0, 39.0, 43.0])
 
 print("shape of X:", X.shape)
 print("dot product of rows 0 and 1:", X[0] @ X[1])
@@ -21,3 +22,12 @@ w = np.linalg.solve(X.T @ X, X.T @ y)
 print("weights w0, w1, w2:", np.round(w, 3))
 print("predicted prices:", np.round(X @ w, 2))
 print("norm of the error vector:", round(np.linalg.norm(X @ w - y), 3))
+
+
+
+"""
+I added a fifth house with size 3.0, it had seven rooms and a price of 43.0. After running this modified file, the weights changed
+from [-1.48 13.4   1.14]  to [ 0.964 16.67  -1.114].
+The error norm increased from 0.141 to 0.81
+The price 
+""" 
