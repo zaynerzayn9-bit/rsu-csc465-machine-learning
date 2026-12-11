@@ -22,3 +22,4 @@ X = np.genfromtxt(DATA / "penguins.csv",   # flipper length, body mass
 print("penguin array shape:", X.shape)
 print("rows with a missing value:", int(np.isnan(X).any(axis=1).sum()))
 print("column means (ignoring NaN):", np.round(np.nanmean(X, axis=0), 1))
+ 

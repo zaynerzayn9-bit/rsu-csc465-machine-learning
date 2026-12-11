@@ -6,7 +6,7 @@ from sklearn.impute import SimpleImputer
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 peng = pd.read_csv(DATA / "penguins.csv")
-
+ 
 print("sex values:", peng["sex"].value_counts(dropna=False).to_dict())
 peng["sex"] = peng["sex"].replace(".", np.nan)    # "." is not a sex
 num = ["culmen_length_mm", "culmen_depth_mm",
